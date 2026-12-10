@@ -3,7 +3,7 @@
 // Install ONCE via Load Unpacked. Never needs repacking or local file edits again.
 
 const DEFAULT_CFG = {
-  extosUrl: "",
+  extosUrl: "https://extos-cloud-888znq.onrender.com", // THN_FIXED_EXTOS_URL_V1
   drvbotUrl: "",
   bridgeSecret: "",
   autoReload: true,
@@ -27,6 +27,7 @@ async function loadConfig() {
   try {
     const saved = await chrome.storage.local.get(Object.keys(DEFAULT_CFG));
     cfg = Object.assign({}, DEFAULT_CFG, saved || {});
+    if (!normBase(cfg.extosUrl)) cfg.extosUrl = DEFAULT_CFG.extosUrl;
   } catch (e) {
     cfg = Object.assign({}, DEFAULT_CFG);
   }
@@ -471,6 +472,7 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
 
   if (msg.type === "save_config") {
     const next = Object.assign({}, DEFAULT_CFG, cfg, msg.cfg || {});
+    if (!normBase(next.extosUrl)) next.extosUrl = DEFAULT_CFG.extosUrl;
     chrome.storage.local.set(next).then(() => {
       cfg = next;
       connectAllWs();

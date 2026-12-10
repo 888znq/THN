@@ -22,8 +22,8 @@
   const selOpenMode = document.getElementById("selOpenMode");
   const chkAutoReload = document.getElementById("chkAutoReload");
 
-  let cfg = { extosUrl: "", drvbotUrl: "", bridgeSecret: "", autoReload: true, openMode: "tab" };
-  let activeMode = "extos"; // extos | drvbot
+  let cfg = { extosUrl: "https://extos-cloud-888znq.onrender.com", drvbotUrl: "", bridgeSecret: "", autoReload: true, openMode: "tab" };
+  let activeMode = "extos"; // THN_FIXED_EXTOS_URL_V1 // extos | drvbot
   let sandboxPending = new Map();
   let toastTimer = null;
 
