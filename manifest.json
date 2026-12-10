@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "EXT OS \u2014 Cloud Thin Bridge",
   "short_name": "EXTOS Bridge",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "description": "Install-once static Thin Bridge for Titanium & Chromium. Loads your live Render Cloud EXTOS & DRVBOT seamlessly with zero local updates or .crx repacking.",
   "icons": {
     "16": "icons/icon16.png",
