@@ -1,0 +1,131 @@
+{
+  "manifest_version": 3,
+  "name": "EXT OS \u2014 Cloud Thin Bridge",
+  "short_name": "EXTOS Bridge",
+  "version": "2.0.0",
+  "description": "Install-once static Thin Bridge for Titanium & Chromium. Loads your live Render Cloud EXTOS & DRVBOT seamlessly with zero local updates or .crx repacking.",
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "permissions": [
+    "declarativeNetRequest",
+    "cookies",
+    "storage",
+    "tabs",
+    "activeTab",
+    "alarms"
+  ],
+  "host_permissions": [
+    "https://*/*",
+    "http://*/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://po.trade/*",
+        "https://*.po.trade/*",
+        "https://pocketoption.com/*",
+        "https://*.pocketoption.com/*"
+      ],
+      "js": [
+        "content-po-bridge.js"
+      ],
+      "all_frames": true,
+      "run_at": "document_start",
+      "world": "MAIN"
+    },
+    {
+      "matches": [
+        "https://po.trade/*",
+        "https://*.po.trade/*",
+        "https://pocketoption.com/*",
+        "https://*.pocketoption.com/*"
+      ],
+      "js": [
+        "content-po-auth.js"
+      ],
+      "all_frames": true,
+      "run_at": "document_start"
+    },
+    {
+      "matches": [
+        "https://olymptrade.com/*",
+        "https://*.olymptrade.com/*",
+        "https://po.trade/*",
+        "https://*.po.trade/*",
+        "https://pocketoption.com/*",
+        "https://*.pocketoption.com/*",
+        "https://qxbroker.com/*",
+        "https://*.qxbroker.com/*",
+        "https://quotex.com/*",
+        "https://*.quotex.com/*",
+        "https://quotex.io/*",
+        "https://*.quotex.io/*",
+        "https://market-qx.pro/*",
+        "https://*.market-qx.pro/*"
+      ],
+      "js": [
+        "content-pair-sync.js"
+      ],
+      "all_frames": true,
+      "run_at": "document_idle"
+    },
+    {
+      "matches": [
+        "https://*/*",
+        "http://*/*"
+      ],
+      "js": [
+        "content-swipe.js"
+      ],
+      "all_frames": true,
+      "match_about_blank": true,
+      "match_origin_as_fallback": true,
+      "run_at": "document_start"
+    },
+    {
+      "matches": [
+        "https://*/*",
+        "http://*/*"
+      ],
+      "js": [
+        "content-ai.js"
+      ],
+      "all_frames": true,
+      "run_at": "document_idle"
+    },
+    {
+      "matches": [
+        "https://*.onrender.com/*",
+        "http://localhost/*",
+        "http://127.0.0.1/*"
+      ],
+      "js": [
+        "content-bot-dev.js"
+      ],
+      "all_frames": true,
+      "run_at": "document_idle"
+    }
+  ],
+  "sandbox": {
+    "pages": [
+      "sandbox.html"
+    ]
+  },
+  "content_security_policy": {
+    "sandbox": "sandbox allow-scripts; script-src 'self' 'unsafe-eval';"
+  },
+  "action": {
+    "default_title": "Launch EXT OS Cloud",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  }
+}

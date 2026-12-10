@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>EXT OS — Cloud</title>
+<link rel="stylesheet" href="shell.css">
+</head>
+<body>
+<iframe id="cloudFrame" allow="clipboard-read; clipboard-write; microphone; camera; fullscreen; display-capture"></iframe>
+<iframe id="sandboxFrame" src="sandbox.html"></iframe>
+
+<div id="fabPill" title="Cloud Thin Bridge Controls">
+  <span id="wsDot" class="dot"></span>
+  <button id="btnExtos" class="mini on" title="EXT OS Split View">OS</button>
+  <button id="btnDrv" class="mini" title="DRVBOT /dev Patch + App">BOT</button>
+  <button id="btnReload" class="mini" title="Instant Cloud Refresh">↻</button>
+  <button id="btnSettings" class="mini" title="Cloud URL Settings">⚙</button>
+</div>
+
+<div id="emptyState">
+  <div class="card">
+    <h2>Connect Your Render Cloud URLs</h2>
+    <p>Enter your Render URLs once. After saving, clicking the extension opens your full live EXT OS directly from Render — every patch you push syncs automatically with zero local reinstalls.</p>
+    <div class="actions">
+      <button id="btnOpenSetup" class="btn pri">Configure Cloud URLs</button>
+    </div>
+  </div>
+</div>
+
+<div id="settingsModal">
+  <div class="card">
+    <h2>EXT OS Thin Bridge Settings</h2>
+    <p>Saved permanently in your browser. Never needs re-packaging.</p>
+    <div class="field">
+      <label for="inpExtosUrl">EXTOS Render URL (Primary UI — e.g. https://your-extos.onrender.com)</label>
+      <input id="inpExtosUrl" type="text" placeholder="https://your-extos.onrender.com">
+    </div>
+    <div class="field">
+      <label for="inpDrvbotUrl">DRVBOT Render URL (Optional — e.g. https://your-drvbot.onrender.com)</label>
+      <input id="inpDrvbotUrl" type="text" placeholder="https://your-drvbot.onrender.com">
+    </div>
+    <div class="field">
+      <label for="inpSecret">Bridge Secret (optional — matches BRIDGE_SECRET on Render)</label>
+      <input id="inpSecret" type="password" placeholder="Optional shared secret">
+    </div>
+    <div class="field">
+      <label for="selOpenMode">Launch Mode</label>
+      <select id="selOpenMode">
+        <option value="tab">Full Tab (Recommended for Titanium Mobile)</option>
+        <option value="popup">Popup Window (Desktop Style)</option>
+      </select>
+    </div>
+    <label class="chk">
+      <input id="chkAutoReload" type="checkbox" checked>
+      Auto hot-reload when Render finishes a patch or redeploy
+    </label>
+    <div class="actions">
+      <button id="btnCancelCfg" class="btn">Cancel</button>
+      <button id="btnSaveCfg" class="btn pri">Save &amp; Launch</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast"></div>
+<script src="shell.js"></script>
+</body>
+</html>
